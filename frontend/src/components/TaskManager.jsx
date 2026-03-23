@@ -6,6 +6,8 @@ import TaskModal from "./TaskModal"
 import { LoadingIndicator } from "./LoadingIndicator"
 import AddIcon from "@mui/icons-material/Add"
 
+const SERVER_URL = process.env.REACT_APP_SERVER_URL
+
 export const TaskManager = () => {
   const [tasks, setTasks] = useState([])
   const [open, setOpen] = useState(false)
@@ -17,7 +19,7 @@ export const TaskManager = () => {
   useEffect(() => {
     const fetchTasks = async () => {
       try {
-        const response = await axios.get("http://localhost:8082/tasks")
+        const response = await axios.get(`${SERVER_URL}/tasks`)
         setTasks(response.data)
       } catch (err) {
         console.error("Error fetching tasks:", err)
@@ -66,9 +68,9 @@ export const TaskManager = () => {
         })
       } else {
         console.log("formData in handleSave", formData)
-        await axios.post("http://localhost:8082/tasks", formData)
+        await axios.post(`${SERVER_URL}/tasks`, formData)
       }
-      const response = await axios.get("http://localhost:8082/tasks")
+      const response = await axios.get(`${SERVER_URL}/tasks`)
       setTasks(response.data)
       handleClose()
     } catch (err) {
@@ -90,7 +92,7 @@ export const TaskManager = () => {
       await axios.patch(`http://localhost:8082/tasks/${taskId}`, {
         status: "DONE",
       })
-      const response = await axios.get("http://localhost:8082/tasks")
+      const response = await axios.get(`${SERVER_URL}/tasks`)
       setTasks(response.data)
     } catch (err) {
       console.error("Error updating task:", err)
@@ -113,7 +115,7 @@ export const TaskManager = () => {
     if (window.confirm("Are you sure you want to delete this task?")) {
       try {
         await axios.delete(`http://localhost:8082/tasks/${taskId}`)
-        const response = await axios.get("http://localhost:8082/tasks")
+        const response = await axios.get(`${SERVER_URL}/tasks`)
         setTasks(response.data)
       } catch (err) {
         console.error("Error deleting task:", err)
